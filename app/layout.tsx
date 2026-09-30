@@ -44,6 +44,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <link rel="prefetch" href="/" as="document" />
+        <link rel="prefetch" href="/product" as="document" />
+        <link rel="prefetch" href="/for-operators" as="document" />
+        <link rel="prefetch" href="/contact" as="document" />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              prerender: [{ urls: ["/", "/product", "/for-operators", "/contact"], eagerness: "moderate" }],
+            }),
+          }}
+        />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

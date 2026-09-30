@@ -1,7 +1,6 @@
 "use client";
 
 import { BookOpen, ChartNoAxesCombined, Check, LayoutDashboard, MessageCircle, Sparkles, Wifi } from "lucide-react";
-import Link from "next/link";
 import { WelcomeLoop } from "./brand";
 import { MarketingClose, MarketingShell } from "./marketing-shell";
 
@@ -22,7 +21,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <p className="pitch-lede">Give every guest one beautifully branded place for arrival details, stay information, useful extras and support—while your team spends less time repeating the same answers.</p>
           <div className="pitch-actions">
             <button className="pitch-button primary" onClick={onDemo}>Try the live demo</button>
-            <Link className="pitch-button quiet" href="/product" prefetch>See how it works</Link>
+            <a className="pitch-button quiet" href="/product">See how it works</a>
           </div>
           <div className="pitch-proof-row" aria-label="Key product attributes">
             <span><Check size={15} />No app download</span>
@@ -89,7 +88,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <article className="marketing-reveal"><span>02</span><small>DURING THE STAY</small><h3>Make help effortless</h3><p>Guides, recommendations, requests and support remain easy to find.</p></article>
           <article className="marketing-reveal"><span>03</span><small>AFTER CHECKOUT</small><h3>Close the loop</h3><p>Share checkout steps, capture feedback and learn from the stay.</p></article>
         </div>
-        <Link className="marketing-text-link" href="/product" prefetch>Explore the complete product <span aria-hidden="true">→</span></Link>
+        <a className="marketing-text-link" href="/product">Explore the complete product <span aria-hidden="true">→</span></a>
       </section>
 
       <section className="home-intelligence">
@@ -97,7 +96,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <span className="pitch-kicker"><span />FROM GUEST ACTIVITY TO BETTER DECISIONS</span>
           <h2>The stay becomes <em>measurable.</em></h2>
           <p>Understand guest adoption, service demand, request patterns and team response without making hospitality feel impersonal.</p>
-          <div className="home-intelligence-actions"><button className="pitch-button primary light" onClick={onAnalytics}>Explore sample analytics</button><Link href="/for-operators" prefetch>See the operator experience</Link></div>
+          <div className="home-intelligence-actions"><button className="pitch-button primary light" onClick={onAnalytics}>Explore sample analytics</button><a href="/for-operators">See the operator experience</a></div>
         </div>
         <div className="home-metric-stage marketing-reveal" aria-label="Illustrative analytics summary">
           <div><span>Guest activation</span><strong>78%</strong><small>Illustrative sample</small></div>
