@@ -19,7 +19,6 @@ import {
   Send,
   ShieldCheck,
   Sparkles,
-  Users,
   Wifi,
   Wrench,
 } from "lucide-react";
@@ -78,7 +77,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
 
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(
-      ".pitch-page section:not(.pitch-hero), .pitch-bento article, .pitch-tailored-grid article, .pitch-comparison article, .pitch-data-signal"
+      ".pitch-value-grid article, .pitch-bento article, .pitch-tailored-grid article, .pitch-data-signal"
     ));
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
@@ -115,17 +114,17 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <button onClick={() => scrollTo("tailored")}>Tailored to you</button>
           <button onClick={() => scrollTo("contact")}>Contact</button>
         </nav>
-        <button className="pitch-nav-cta" onClick={onDemo}>Try the live concierge</button>
+        <button className="pitch-nav-cta" onClick={onDemo}>Try the live demo</button>
       </header>
 
       <main id="pitch-main">
         <section className="pitch-hero">
           <div className="pitch-hero-copy">
-            <span className="pitch-kicker"><span />THE DIGITAL LAYER FOR EXCEPTIONAL STAYS</span>
+            <span className="pitch-kicker"><span />FOR SHORT-LETS · SERVICED APARTMENTS · BOUTIQUE STAYS</span>
             <h1>A better stay starts <em>before</em> the door opens.</h1>
             <p className="pitch-lede">Give every guest one beautifully branded place for arrival details, stay information, useful extras and support—while your team spends less time repeating the same answers.</p>
             <div className="pitch-actions">
-              <button className="pitch-button primary" onClick={onDemo}>Experience Aster House</button>
+              <button className="pitch-button primary" onClick={onDemo}>Try the live demo</button>
               <button className="pitch-button quiet" onClick={() => scrollTo("how-it-works")}>See how it works</button>
             </div>
             <div className="pitch-proof-row" aria-label="Key product attributes">
@@ -156,27 +155,29 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </div>
         </section>
 
-        <section className="pitch-friction" id="business-case">
-          <div className="pitch-section-intro light">
-            <span className="pitch-kicker"><span />THE OPERATIONAL FRICTION</span>
-            <h2>Your team answers the same questions. <em>Every stay.</em></h2>
+        <section className="pitch-value-case" id="business-case">
+          <div className="pitch-value-heading">
+            <span className="pitch-kicker"><span />WHY OWNERS USE SALVETE</span>
+            <h2>One guest link.<br /><em>Four business outcomes.</em></h2>
+            <p>WhatsApp remains available for human conversation. Salvete gives every repeatable part of the stay a clearer, more useful home.</p>
           </div>
-          <div className="pitch-friction-grid">
-            <div className="pitch-chat-stack" aria-label="Examples of repeated guest messages">
-              <span>“What’s the Wi-Fi password?”</span>
-              <span>“How do I check in?”</span>
-              <span>“Can I get a late checkout?”</span>
-              <span>“Who do I contact about the AC?”</span>
-            </div>
-            <div className="pitch-friction-copy">
-              <p>WhatsApp is excellent for conversation. It is less effective as a searchable guide, service catalogue and operating system for every stay.</p>
-              <ul>
-                <li><Clock3 />Routine questions interrupt the team</li>
-                <li><MessageCircle />Important requests disappear inside chat threads</li>
-                <li><CreditCard />Paid extras are easy for guests to miss</li>
-                <li><Users />Service quality depends on who is on shift</li>
-              </ul>
-            </div>
+          <div className="pitch-value-grid">
+            <article><MessageCircle /><span>01</span><h3>Fewer repeat messages</h3><p>Guests can find check-in, Wi-Fi, house information and common answers without waiting for a reply.</p></article>
+            <article><Sparkles /><span>02</span><h3>More visible services</h3><p>Airport pickup, groceries, cleaning and late checkout appear when guests are most likely to need them.</p></article>
+            <article><LayoutDashboard /><span>03</span><h3>Organised requests</h3><p>Guest needs arrive with a clear status and activity trail instead of disappearing inside busy chat threads.</p></article>
+            <article><ChartNoAxesCombined /><span>04</span><h3>Useful guest insight</h3><p>See what guests use, what they request and where the experience or team response can improve.</p></article>
+          </div>
+        </section>
+
+        <section className="pitch-demo-section pitch-demo-early">
+          <div className="pitch-demo-image"><img src="/images/exterior.webp" alt="Exterior of the fictional Aster House property" /><span>FICTIONAL CONCEPT PROPERTY · LAGOS</span></div>
+          <div className="pitch-demo-copy">
+            <span className="pitch-kicker"><span />THE INTERACTIVE PROOF</span>
+            <h2>Don’t just picture it.<br /><em>Try the stay.</em></h2>
+            <p>Explore Aster House as a guest, submit a sample request, switch to the manager dashboard and respond. The complete loop takes about two minutes.</p>
+            <button className="pitch-button primary light" onClick={onDemo}>Try the live demo</button>
+            <div className="pitch-demo-shortcuts"><button onClick={onGuest}>Explore as a guest</button><button onClick={onManager}>View as a manager</button></div>
+            <small>No sign-up · Fictional data · No real booking or payment</small>
           </div>
         </section>
 
@@ -201,9 +202,8 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <div className="pitch-bento">
             <article className="pitch-bento-wide"><div><Clock3 /><span>TEAM EFFICIENCY</span></div><h3>Deflect the routine.<br />Focus on the exceptional.</h3><p>Put repeat answers where guests can find them instantly, while keeping your team available for situations that genuinely need a human.</p><div className="pitch-answers"><span>Wi-Fi details<CircleCheck /></span><span>Check-in time<CircleCheck /></span><span>House rules<CircleCheck /></span></div></article>
             <article className="pitch-bento-dark"><Sparkles /><span>REVENUE DISCOVERY</span><h3>Make useful extras visible.</h3><p>Airport pickup, groceries, cleaning and late checkout appear at the moment guests are most likely to need them.</p></article>
-            <article><ShieldCheck /><span>CONSISTENCY</span><h3>One standard of care.</h3><p>Every guest sees the right information, regardless of property, shift or booking channel.</p></article>
             <article><LayoutDashboard /><span>ACCOUNTABILITY</span><h3>Know what needs attention.</h3><p>Requests carry a status, response and simple activity trail instead of vanishing inside a busy inbox.</p></article>
-            <article className="pitch-bento-image"><img src="/images/living.webp" alt="Fictional premium short-let living room" /><div><Paintbrush /><span>YOUR BRAND</span><h3>Designed as an extension of the property.</h3></div></article>
+            <article className="pitch-bento-image"><img src="/images/living.webp" alt="Fictional premium short-let living room" /><div><Paintbrush /><span>YOUR BRAND · ONE STANDARD</span><h3>Designed as an extension of the property.</h3></div></article>
           </div>
         </section>
 
@@ -222,7 +222,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </div>
 
           <div className="pitch-data-stage" aria-label="Preview of the Salvete analytics dashboard">
-            <div className="pitch-data-topbar"><span><ChartNoAxesCombined size={16} />Experience intelligence</span><small>LAST 30 DAYS</small></div>
+            <div className="pitch-data-topbar"><span><ChartNoAxesCombined size={16} />Experience intelligence</span><small>ILLUSTRATIVE SAMPLE · LAST 30 DAYS</small></div>
             <div className="pitch-data-metrics">
               <div><span>Guest activation</span><strong>78%</strong><small>+9% vs prior period</small></div>
               <div><span>Service revenue</span><strong>₦420k</strong><small>Completed extras</small></div>
@@ -243,25 +243,11 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </div>
         </section>
 
-        <section className="pitch-whatsapp">
-          <div className="pitch-whatsapp-copy">
-            <span className="pitch-kicker"><span />THE NATURAL OBJECTION</span>
-            <h2>“Why not just use <em>WhatsApp?”</em></h2>
-            <p>You should keep WhatsApp. The concierge gives it a better role.</p>
-          </div>
-          <div className="pitch-comparison">
-            <article><MessageCircle /><span>WHATSAPP</span><h3>For conversation</h3><ul><li>Personal exceptions</li><li>Urgent help</li><li>Human reassurance</li><li>Live conversation</li></ul></article>
-            <div className="pitch-plus">+</div>
-            <article className="featured"><WelcomeLoop className="comparison-loop"/><span>SALVETE</span><h3>For everything repeatable</h3><ul><li>Stay information</li><li>Service discovery</li><li>Structured requests</li><li>Consistent answers</li></ul></article>
-          </div>
-          <p className="pitch-comparison-note">Together: fewer repetitive chats, better organised requests and a faster path to a human when it matters.</p>
-        </section>
-
         <section className="pitch-tailored" id="tailored">
           <div className="pitch-section-intro">
             <span className="pitch-kicker"><span />NOT ONE-SIZE-FITS-ALL</span>
             <h2>Built around the way<br /><em>your business already works.</em></h2>
-            <p>The Aster House experience is a sample. A live version is shaped around your properties, service standards, guest journey and tools.</p>
+            <p>We map your guest journey, property information and service workflows first. Then Salvete is shaped around your brand, team and existing tools.</p>
           </div>
           <div className="pitch-tailored-grid">
             <article><Building2 /><span>PROPERTIES</span><h3>Your portfolio</h3><p>One apartment or multiple locations, each with the right guide, contacts, policies and services.</p></article>
@@ -270,18 +256,6 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
             <article><CreditCard /><span>CONNECTIONS</span><h3>Your tools</h3><p>Where appropriate: booking or PMS data, Paystack payments, email and WhatsApp notifications.</p></article>
           </div>
           <p className="pitch-integration-note"><ShieldCheck size={17} />Connections are scoped for each implementation. This public demo does not access live bookings, messages or payments.</p>
-        </section>
-
-        <section className="pitch-demo-section">
-          <div className="pitch-demo-image"><img src="/images/exterior.webp" alt="Exterior of the fictional Aster House property" /><span>FICTIONAL CONCEPT PROPERTY · LAGOS</span></div>
-          <div className="pitch-demo-copy">
-            <span className="pitch-kicker"><span />THE INTERACTIVE PROOF</span>
-            <h2>Don’t just picture it.<br /><em>Try the stay.</em></h2>
-            <p>Explore Aster House as a guest, submit a sample request, switch to the manager dashboard and respond. The complete loop takes about two minutes.</p>
-            <button className="pitch-button primary light" onClick={onDemo}>Enter the Aster House demo</button>
-            <div className="pitch-demo-shortcuts"><button onClick={onGuest}>Start as a guest</button><button onClick={onManager}>Open manager view</button></div>
-            <small>No sign-up · Fictional data · No real booking or payment</small>
-          </div>
         </section>
 
         <section className="pitch-faq">
@@ -294,6 +268,9 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
             <details><summary>Does this replace WhatsApp?<ChevronRight /></summary><p>No. It handles repeatable information and structured requests, while WhatsApp remains available for urgent, personal or exceptional conversations.</p></details>
             <details><summary>Will it look like the Aster House demo?<ChevronRight /></summary><p>The interaction pattern can be similar, but the brand, content, properties, services and workflows are tailored to the operator. Aster House is a fictional demonstration, not a fixed template.</p></details>
             <details><summary>Can it connect to our existing tools?<ChevronRight /></summary><p>Potential connections include booking or property-management systems, Paystack, email and WhatsApp alerts. The exact scope depends on the tools you use and the access their APIs provide.</p></details>
+            <details><summary>What does setup involve?<ChevronRight /></summary><p>We begin with your properties, guest journey, recurring questions, services and staff workflow. From there, the concierge is structured, branded and tested around the experience you want to deliver. More complex connections can be added in stages.</p></details>
+            <details><summary>Who keeps the information updated?<ChevronRight /></summary><p>Your team can manage guest services, prices and availability from the manager experience. The exact editing and support arrangement is agreed for each implementation.</p></details>
+            <details><summary>How is pricing worked out?<ChevronRight /></summary><p>Pricing depends on the number of properties, level of customisation, integrations and ongoing support required. After a short discovery conversation, Salvete provides a tailored scope and quote.</p></details>
             <details><summary>How is guest data handled?<ChevronRight /></summary><p>A production build would use authenticated manager access, time-limited guest access, appropriate privacy notices and only the data needed for the agreed workflow. The public demo itself uses fictional data stored only in the browser tab.</p></details>
           </div>
         </section>
@@ -326,12 +303,6 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </form>
         </section>
 
-        <section className="pitch-final">
-          <span className="pitch-kicker"><span />SEE THE IDEA IN MOTION</span>
-          <h2>A more thoughtful stay.<br /><em>A more efficient operation.</em></h2>
-          <p>Step into the fictional Aster House experience and see what a concierge built around your business could feel like.</p>
-          <div className="pitch-final-actions"><button className="pitch-button primary light" onClick={onDemo}>Experience the live demo</button><button className="pitch-button quiet" onClick={() => scrollTo("contact")}>Discuss your property</button></div>
-        </section>
       </main>
 
       <footer className="pitch-footer">
@@ -356,9 +327,9 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </div>
           <div className="pitch-footer-column">
             <span>EXPERIENCE</span>
-            <button onClick={onDemo}>Aster House demo</button>
-            <button onClick={onGuest}>Guest concierge</button>
-            <button onClick={onManager}>Manager view</button>
+            <button onClick={onDemo}>Live demo</button>
+            <button onClick={onGuest}>Explore as a guest</button>
+            <button onClick={onManager}>View as a manager</button>
           </div>
           <div className="pitch-footer-column pitch-footer-contact">
             <span>CONTACT</span>
