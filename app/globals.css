@@ -916,3 +916,103 @@ p { color: var(--salvete-copy); }
 @media(max-width:1150px){.marketing-header{grid-template-columns:auto 1fr auto;gap:12px}.marketing-desktop-nav{display:none}.marketing-mobile-menu{display:block;justify-self:end}.marketing-page-hero,.operator-page-hero{grid-template-columns:1fr 1fr;gap:40px}.marketing-page-hero h1{font-size:clamp(3.6rem,6.2vw,5.7rem)}.home-intelligence{grid-template-columns:1fr}.home-metric-stage{max-width:820px}.product-moment-grid{grid-template-columns:1fr 1fr}.product-moment-grid article:last-child{grid-column:1/-1}.product-moment-grid article:last-child{display:grid;grid-template-columns:1fr 1fr}.product-moment-grid article:last-child img{height:100%}.marketing-close{grid-template-columns:1fr}.marketing-close-actions{flex-direction:row;min-width:0}.marketing-close-actions .pitch-button{width:auto}.operator-hero-visual{padding:22px}}
 @media(max-width:820px){.marketing-header{grid-template-columns:1fr auto auto}.marketing-header .pitch-nav-cta{font-size:.72rem;min-height:44px;padding:10px 14px}.marketing-mobile-menu summary span{display:none}.marketing-mobile-menu nav{top:55px;right:-112px}.home-how-grid{grid-template-columns:1fr}.home-how-grid article{border-right:0;border-bottom:1px solid #d8cbbb;min-height:0}.home-how-grid article:last-child{border-bottom:0}.home-intelligence{grid-template-columns:1fr;padding-top:5rem;padding-bottom:5rem}.home-metric-stage>div{min-height:180px}.marketing-page-hero,.operator-page-hero{grid-template-columns:1fr;padding:5rem 22px}.product-hero-card,.operator-hero-visual{max-width:570px;width:100%;justify-self:center}.product-moment-grid{grid-template-columns:1fr}.product-moment-grid article:last-child{grid-column:auto;display:block}.product-moment-grid article:last-child img{height:260px}.product-two-sides{grid-template-columns:1fr}.whatsapp-band{grid-template-columns:1fr}.pitch-contact-compact{grid-template-columns:1fr}.marketing-close-actions{flex-wrap:wrap}.operator-mini-request{grid-template-columns:auto 1fr}.operator-mini-request b{grid-column:2;justify-self:start}.contact-page-intro{padding:5rem 22px 4rem}}
 @media(max-width:540px){.marketing-header{gap:5px}.marketing-header .pitch-wordmark small{display:none}.marketing-header .salvete-lockup>span:last-child{font-size:1.2rem}.marketing-header .welcome-loop{width:38px;height:45px}.marketing-header .pitch-nav-cta{font-size:.66rem;padding:9px 11px;min-height:42px}.marketing-mobile-menu summary{padding:7px}.marketing-mobile-menu nav{right:-100px}.home-how{padding:4.5rem 22px}.home-how-grid{margin-top:42px}.home-how-grid article{padding:30px 6px}.home-intelligence{padding:4.5rem 22px}.home-intelligence-actions{align-items:flex-start;flex-direction:column}.home-metric-stage{grid-template-columns:1fr;transform:none}.home-metric-stage>div{min-height:130px;border-right:0;border-bottom:1px solid #d8cbbb}.home-metric-stage strong{margin:24px 0 7px}.marketing-close{padding:4.5rem 22px}.marketing-close-actions{flex-direction:column;align-items:stretch}.marketing-close-actions .pitch-button{width:100%}.marketing-page-hero h1,.contact-page-intro h1{font-size:clamp(3.3rem,14vw,4.6rem)}.product-hero-card{padding:12px;border-radius:20px;transform:none}.product-hero-card>img{height:220px}.product-hero-shortcuts span{font-size:.62rem;flex-direction:column}.product-moments{padding:4.5rem 22px}.product-moment-grid{margin-top:42px}.product-moment-grid img,.product-moment-grid article:last-child img{height:220px}.product-side{padding:4.5rem 22px}.whatsapp-band{padding:4.5rem 22px}.operator-mini-metrics{grid-template-columns:1fr}.operator-mini-metrics span{display:flex;align-items:center;justify-content:space-between}.operator-mini-metrics strong{margin:0}.operator-hero-visual{padding:17px}.operator-mini-head{align-items:flex-start}.operator-mini-head small{max-width:100px;text-align:right}.contact-page-intro{padding:4.5rem 22px 3.5rem}}
+
+/* Shared marketing controls: clear hierarchy, strong contrast and consistent geometry. */
+.marketing-site .pitch-button,
+.marketing-site .pitch-nav-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:52px;
+  padding:14px 24px;
+  border:1px solid transparent;
+  border-radius:999px;
+  box-shadow:none;
+  font-family:"Instrument Sans",Arial,sans-serif;
+  font-size:.88rem;
+  font-weight:500;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  text-align:center;
+  text-decoration:none;
+  white-space:normal;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.marketing-site .pitch-button svg,
+.marketing-site .pitch-nav-cta svg{width:18px;height:18px;stroke-width:1.8;flex:none}
+.marketing-site .pitch-button.primary,
+.marketing-site .marketing-page-hero .pitch-button.primary{
+  background:#f9673d;
+  border-color:#f9673d;
+  color:#28160f;
+  box-shadow:0 10px 28px rgba(249,103,61,.16);
+}
+.marketing-site .pitch-button.primary:hover,
+.marketing-site .marketing-page-hero .pitch-button.primary:hover,
+.marketing-site .pitch-nav-cta:hover{
+  background:#ff805c;
+  border-color:#ff805c;
+  color:#28160f;
+  transform:translateY(-2px);
+  translate:none;
+  box-shadow:0 13px 30px rgba(249,103,61,.22);
+  text-decoration:none;
+}
+.marketing-site .pitch-button.quiet{
+  background:transparent;
+  border-color:rgba(40,22,15,.42);
+  color:#28160f;
+  padding-left:24px;
+}
+.marketing-site .pitch-button.quiet:hover{
+  background:rgba(40,22,15,.07);
+  border-color:#28160f;
+  color:#28160f;
+  transform:translateY(-2px);
+  translate:none;
+  text-decoration:none;
+}
+.marketing-site .pitch-hero .pitch-button.quiet,
+.marketing-site .marketing-page-hero .pitch-button.quiet{
+  border-color:rgba(248,242,230,.48);
+  color:#fffaf1;
+}
+.marketing-site .pitch-hero .pitch-button.quiet:hover,
+.marketing-site .marketing-page-hero .pitch-button.quiet:hover{
+  background:#fffaf1;
+  border-color:#fffaf1;
+  color:#28160f;
+}
+.marketing-site .pitch-button:active,
+.marketing-site .pitch-nav-cta:active{transform:translateY(0);translate:none;box-shadow:none}
+.marketing-site .pitch-button:focus-visible,
+.marketing-site .pitch-nav-cta:focus-visible{outline:3px solid #fffaf1;outline-offset:3px;box-shadow:0 0 0 6px rgba(108,33,48,.75)}
+.marketing-site .pitch-actions{align-items:center;gap:12px;margin-top:34px}
+.marketing-site .pitch-actions .pitch-button{min-width:176px}
+.marketing-site .marketing-close-actions{gap:11px}
+.marketing-site .marketing-close-actions .pitch-button.primary{background:#28160f;border-color:#28160f;color:#fffaf1;box-shadow:none}
+.marketing-site .marketing-close-actions .pitch-button.primary:hover{background:#6c2130;border-color:#6c2130;color:#fffaf1}
+.marketing-site .marketing-close-actions .pitch-button.quiet{background:rgba(255,250,241,.18);border-color:rgba(40,22,15,.5);color:#28160f}
+.marketing-site .marketing-close-actions .pitch-button.quiet:hover{background:#fffaf1;border-color:#fffaf1}
+.marketing-site .pitch-inquiry-form>.pitch-button{background:#28160f;border-color:#28160f;color:#fffaf1;box-shadow:none}
+.marketing-site .pitch-inquiry-form>.pitch-button:hover{background:#6c2130;border-color:#6c2130;color:#fffaf1}
+.marketing-site .pitch-contact-links a{border-radius:0;outline-offset:2px}
+.marketing-site .pitch-contact-links svg{width:20px;height:20px;stroke-width:1.7}
+.marketing-site .pitch-demo-shortcuts button{min-height:44px;padding:5px 0;border-bottom:1px solid rgba(255,250,241,.5);color:#fffaf1;text-decoration:none;font-weight:500}
+.marketing-site .pitch-demo-shortcuts button:hover{border-color:#fffaf1;color:#fffaf1}
+.marketing-site .product-side>a,.marketing-site .marketing-text-link{min-height:44px;align-items:center}
+.marketing-site .product-side>a span,.marketing-site .marketing-text-link span{line-height:1}
+.marketing-site .home-intelligence-actions>a{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.marketing-site .pitch-footer-column button{font-family:"Instrument Sans",Arial,sans-serif;font-weight:400}
+.marketing-site .product-hero-shortcuts svg,
+.marketing-site .operator-mini-head svg,
+.marketing-site .pitch-contact-links svg,
+.marketing-site .product-side li svg{stroke-width:1.7;flex:none}
+
+@media(max-width:540px){
+  .marketing-site .pitch-actions{align-items:stretch}
+  .marketing-site .pitch-actions .pitch-button{width:100%;min-width:0;justify-content:center}
+  .marketing-site .pitch-button,.marketing-site .pitch-nav-cta{font-size:.84rem}
+  .marketing-site .marketing-header .pitch-nav-cta{min-height:42px;padding:10px 13px;font-size:.68rem}
+}

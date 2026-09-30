@@ -17,6 +17,7 @@ import {
   Wifi,
   Wrench,
 } from "lucide-react";
+import Link from "next/link";
 import { ContactPanel, MarketingClose, MarketingShell } from "./marketing-shell";
 
 export function ProductMarketingPage() {
@@ -27,7 +28,7 @@ export function ProductMarketingPage() {
           <span className="pitch-kicker"><span />THE GUEST EXPERIENCE</span>
           <h1>One thoughtful place for the <em>whole stay.</em></h1>
           <p>Salvete turns arrival information, property guidance, useful extras and support into a personal digital concierge guests can open from any browser.</p>
-          <div className="pitch-actions"><a className="pitch-button primary" href="/#demo">Try the live demo</a><a className="pitch-button quiet" href="/contact">Discuss your property</a></div>
+          <div className="pitch-actions"><Link className="pitch-button primary" href="/#demo" prefetch>Try the live demo</Link><Link className="pitch-button quiet" href="/contact" prefetch>Discuss your property</Link></div>
         </div>
         <div className="product-hero-card marketing-reveal">
           <span>ASTER HOUSE · GUEST VIEW</span>
@@ -63,8 +64,8 @@ export function ProductMarketingPage() {
       </section>
 
       <section className="product-two-sides">
-        <div className="product-side guest-side marketing-reveal"><span>FOR THE GUEST</span><h2>Everything feels considered.</h2><ul><li><CircleCheck />A personal welcome and stay details</li><li><CircleCheck />Instant access to property information</li><li><CircleCheck />Simple service and support requests</li><li><CircleCheck />Clear updates from the property team</li></ul><a href="/#access">Explore as a guest <span aria-hidden="true">→</span></a></div>
-        <div className="product-side manager-side marketing-reveal"><span>FOR THE TEAM</span><h2>Everything stays organised.</h2><ul><li><CircleCheck />One view of guest requests</li><li><CircleCheck />Statuses, responses and activity history</li><li><CircleCheck />Editable services and property information</li><li><CircleCheck />Insight into recurring guest needs</li></ul><a href="/#manager">View as a manager <span aria-hidden="true">→</span></a></div>
+        <div className="product-side guest-side marketing-reveal"><span>FOR THE GUEST</span><h2>Everything feels considered.</h2><ul><li><CircleCheck />A personal welcome and stay details</li><li><CircleCheck />Instant access to property information</li><li><CircleCheck />Simple service and support requests</li><li><CircleCheck />Clear updates from the property team</li></ul><Link href="/#access" prefetch>Explore as a guest <span aria-hidden="true">→</span></Link></div>
+        <div className="product-side manager-side marketing-reveal"><span>FOR THE TEAM</span><h2>Everything stays organised.</h2><ul><li><CircleCheck />One view of guest requests</li><li><CircleCheck />Statuses, responses and activity history</li><li><CircleCheck />Editable services and property information</li><li><CircleCheck />Insight into recurring guest needs</li></ul><Link href="/#manager" prefetch>View as a manager <span aria-hidden="true">→</span></Link></div>
       </section>
 
       <section className="whatsapp-band marketing-reveal">
@@ -85,7 +86,7 @@ export function OperatorsMarketingPage() {
           <span className="pitch-kicker"><span />FOR PROPERTY OWNERS & OPERATORS</span>
           <h1>Hospitality that feels personal. <em>Operations that feel lighter.</em></h1>
           <p>Give guests a useful front door while your team gains one structured view of services, requests and the moments that need attention.</p>
-          <div className="pitch-actions"><a className="pitch-button primary" href="/#manager">View the manager experience</a><a className="pitch-button quiet" href="/contact">Discuss your operation</a></div>
+          <div className="pitch-actions"><Link className="pitch-button primary" href="/#manager" prefetch>View the manager experience</Link><Link className="pitch-button quiet" href="/contact" prefetch>Discuss your operation</Link></div>
         </div>
         <div className="operator-hero-visual marketing-reveal">
           <div className="operator-mini-head"><span><LayoutDashboard />Today at Aster House</span><small>ILLUSTRATIVE DEMO</small></div>
@@ -118,7 +119,7 @@ export function OperatorsMarketingPage() {
             <article className="pitch-data-signal marketing-reveal"><strong>02</strong><div><h3>Improve team response</h3><p>Spot open requests, recurring issues and slower response patterns by property.</p></div></article>
             <article className="pitch-data-signal marketing-reveal"><strong>03</strong><div><h3>Find useful revenue</h3><p>Understand which extras guests view, request and complete.</p></div></article>
           </div>
-          <a className="pitch-button primary light" href="/#manager/analytics">Explore sample analytics</a>
+          <Link className="pitch-button primary light" href="/#manager/analytics" prefetch>Explore sample analytics</Link>
           <small className="pitch-data-disclaimer">Fictional reporting data · no visitor tracking in this demo</small>
         </div>
         <div className="pitch-data-stage marketing-reveal" aria-label="Preview of the Salvete analytics dashboard">

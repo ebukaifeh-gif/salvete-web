@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useEffect } from "react";
+import Link from "next/link";
 import { ChevronRight, Mail, Menu, MessageCircle, Phone, Send } from "lucide-react";
 import { SalveteLockup } from "./brand";
 
@@ -53,7 +54,7 @@ const routes = [
 function DemoLink({ className, onDemo, children = "Try the live demo" }: { className?: string; onDemo?: () => void; children?: ReactNode }) {
   return onDemo
     ? <button className={className} onClick={onDemo}>{children}</button>
-    : <a className={className} href="/#demo">{children}</a>;
+    : <Link className={className} href="/#demo" prefetch>{children}</Link>;
 }
 
 export function MarketingShell({ active = "home", onDemo, children }: MarketingShellProps) {
@@ -62,15 +63,15 @@ export function MarketingShell({ active = "home", onDemo, children }: MarketingS
     <div className="pitch-page marketing-site">
       <a className="skip-link" href="#pitch-main">Skip to main content</a>
       <header className="pitch-nav marketing-header">
-        <a className="pitch-wordmark" href="/" aria-label="Salvete home"><SalveteLockup /></a>
+        <Link className="pitch-wordmark" href="/" aria-label="Salvete home" prefetch><SalveteLockup /></Link>
         <nav className="marketing-desktop-nav" aria-label="Main navigation">
-          {routes.map((route) => <a key={route.id} href={route.href} aria-current={active === route.id ? "page" : undefined}>{route.label}</a>)}
+          {routes.map((route) => <Link key={route.id} href={route.href} prefetch aria-current={active === route.id ? "page" : undefined}>{route.label}</Link>)}
         </nav>
         <details className="marketing-mobile-menu">
           <summary aria-label="Open navigation"><Menu size={20} /><span>Menu</span></summary>
           <nav aria-label="Mobile navigation">
-            <a href="/" aria-current={active === "home" ? "page" : undefined}>Home</a>
-            {routes.map((route) => <a key={route.id} href={route.href} aria-current={active === route.id ? "page" : undefined}>{route.label}</a>)}
+            <Link href="/" prefetch aria-current={active === "home" ? "page" : undefined}>Home</Link>
+            {routes.map((route) => <Link key={route.id} href={route.href} prefetch aria-current={active === route.id ? "page" : undefined}>{route.label}</Link>)}
           </nav>
         </details>
         <DemoLink className="pitch-nav-cta" onDemo={onDemo} />
@@ -86,27 +87,27 @@ export function MarketingFooter({ onDemo }: { onDemo?: () => void }) {
     <footer className="pitch-footer">
       <div className="pitch-footer-top">
         <div className="pitch-footer-brand">
-          <a className="pitch-wordmark" href="/"><SalveteLockup /></a>
+          <Link className="pitch-wordmark" href="/" prefetch><SalveteLockup /></Link>
           <p>Hospitality technology for more thoughtful stays and better organised operations.</p>
         </div>
-        <a className="pitch-footer-cta" href="/contact">
+        <Link className="pitch-footer-cta" href="/contact" prefetch>
           <span>PLANNING A BETTER GUEST JOURNEY?</span>
           <strong>Let&apos;s shape it together.</strong>
           <ChevronRight aria-hidden="true" />
-        </a>
+        </Link>
       </div>
       <div className="pitch-footer-directory">
         <div className="pitch-footer-column">
           <span>EXPLORE</span>
-          <a href="/product">Product</a>
-          <a href="/for-operators">For operators</a>
-          <a href="/contact">Contact</a>
+          <Link href="/product" prefetch>Product</Link>
+          <Link href="/for-operators" prefetch>For operators</Link>
+          <Link href="/contact" prefetch>Contact</Link>
         </div>
         <div className="pitch-footer-column">
           <span>EXPERIENCE</span>
           <DemoLink onDemo={onDemo}>Live demo</DemoLink>
-          <a href="/#access">Explore as a guest</a>
-          <a href="/#manager">View as a manager</a>
+          <Link href="/#access" prefetch>Explore as a guest</Link>
+          <Link href="/#manager" prefetch>View as a manager</Link>
         </div>
         <div className="pitch-footer-column pitch-footer-contact">
           <span>CONTACT</span>
@@ -178,7 +179,7 @@ export function MarketingClose({ title, text, onDemo }: { title: ReactNode; text
   return (
     <section className="marketing-close marketing-reveal">
       <div><span className="pitch-kicker"><span />SEE IT IN CONTEXT</span><h2>{title}</h2><p>{text}</p></div>
-      <div className="marketing-close-actions"><DemoLink className="pitch-button primary" onDemo={onDemo} /><a className="pitch-button quiet" href="/contact">Discuss your property</a></div>
+      <div className="marketing-close-actions"><DemoLink className="pitch-button primary" onDemo={onDemo} /><Link className="pitch-button quiet" href="/contact" prefetch>Discuss your property</Link></div>
     </section>
   );
 }
