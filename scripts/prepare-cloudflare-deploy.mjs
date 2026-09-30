@@ -9,16 +9,18 @@ const attachDomain = process.argv.includes("--domain");
 const config = JSON.parse(await readFile(sourcePath, "utf8"));
 
 config.name = "salvete-web";
-config.workers_dev = true;
-config.preview_urls = true;
 config.observability = { enabled: true };
 
 if (attachDomain) {
+  config.workers_dev = false;
+  config.preview_urls = false;
   config.routes = [
     { pattern: "salvete.xyz", custom_domain: true },
     { pattern: "www.salvete.xyz", custom_domain: true },
   ];
 } else {
+  config.workers_dev = true;
+  config.preview_urls = true;
   delete config.routes;
 }
 
