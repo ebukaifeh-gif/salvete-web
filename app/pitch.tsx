@@ -335,9 +335,44 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
       </main>
 
       <footer className="pitch-footer">
-        <div className="pitch-wordmark"><SalveteLockup /></div>
-        <div className="pitch-footer-contact"><p>Built for short-let apartments, serviced residences and boutique stays.</p><a href={emailHref()}>{CONTACT_EMAIL}</a><a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a></div>
-        <div className="pitch-footer-actions"><button onClick={() => scrollTo("contact")}>Get in touch</button><button onClick={onDemo}>Open Aster demo</button></div>
+        <div className="pitch-footer-top">
+          <div className="pitch-footer-brand">
+            <div className="pitch-wordmark"><SalveteLockup /></div>
+            <p>Hospitality technology for more thoughtful stays and better organised operations.</p>
+          </div>
+          <button className="pitch-footer-cta" onClick={() => scrollTo("contact")}>
+            <span>PLANNING A BETTER GUEST JOURNEY?</span>
+            <strong>Let&apos;s shape it together.</strong>
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="pitch-footer-directory">
+          <div className="pitch-footer-column">
+            <span>EXPLORE</span>
+            <button onClick={() => scrollTo("how-it-works")}>How it works</button>
+            <button onClick={() => scrollTo("business-case")}>Business value</button>
+            <button onClick={() => scrollTo("analytics")}>Analytics</button>
+          </div>
+          <div className="pitch-footer-column">
+            <span>EXPERIENCE</span>
+            <button onClick={onDemo}>Aster House demo</button>
+            <button onClick={onGuest}>Guest concierge</button>
+            <button onClick={onManager}>Manager view</button>
+          </div>
+          <div className="pitch-footer-column pitch-footer-contact">
+            <span>CONTACT</span>
+            <a href={emailHref()}>{CONTACT_EMAIL}</a>
+            <a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a>
+            <a href={whatsappHref()} target="_blank" rel="noreferrer">Start on WhatsApp</a>
+          </div>
+        </div>
+
+        <div className="pitch-footer-bottom">
+          <span>© {new Date().getFullYear()} Salvete</span>
+          <span>Made for modern hospitality in Lagos and beyond.</span>
+          <a href="https://salvete.xyz">salvete.xyz</a>
+        </div>
       </footer>
     </div>
   );
