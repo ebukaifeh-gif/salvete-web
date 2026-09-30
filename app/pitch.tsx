@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type FormEvent } from "react";
 
 import {
   BookOpen,
@@ -12,8 +12,11 @@ import {
   Clock3,
   CreditCard,
   LayoutDashboard,
+  Mail,
   MessageCircle,
   Paintbrush,
+  Phone,
+  Send,
   ShieldCheck,
   Sparkles,
   Users,
@@ -30,8 +33,49 @@ type PitchPageProps = {
 };
 
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+const CONTACT_EMAIL = "salveteconcierge@gmail.com";
+const CONTACT_PHONE = "+2349133108566";
+const CONTACT_PHONE_DISPLAY = "0913 310 8566";
+const CONTACT_INTRO = "Hi Salvete, I would like to learn more about creating a digital concierge for my property.";
+
+function emailHref(subject = "I would like to learn more about Salvete", body = CONTACT_INTRO) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function whatsappHref(message = CONTACT_INTRO) {
+  return `https://wa.me/${CONTACT_PHONE.replace("+", "")}?text=${encodeURIComponent(message)}`;
+}
 
 export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: PitchPageProps) {
+  function submitInquiry(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") || "").trim();
+    const business = String(form.get("business") || "").trim();
+    const email = String(form.get("email") || "").trim();
+    const properties = String(form.get("properties") || "Not specified");
+    const interest = String(form.get("interest") || "Digital concierge");
+    const note = String(form.get("message") || "").trim();
+    const preferred = String(form.get("preferred") || "email");
+    const message = [
+      "Hi Salvete, I would like to learn more about creating a digital concierge for my property.",
+      "",
+      `Name: ${name}`,
+      `Business: ${business}`,
+      `Email: ${email}`,
+      `Number of properties: ${properties}`,
+      `I am interested in: ${interest}`,
+      note ? `Anything else: ${note}` : "",
+    ].filter(Boolean).join("\n");
+
+    if (preferred === "whatsapp") {
+      const opened = window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
+      if (!opened) window.location.href = whatsappHref(message);
+      return;
+    }
+    window.location.href = emailHref(`Salvete enquiry from ${business || name}`, message);
+  }
+
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(
       ".pitch-page section:not(.pitch-hero), .pitch-bento article, .pitch-tailored-grid article, .pitch-comparison article, .pitch-data-signal"
@@ -69,6 +113,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <button onClick={() => scrollTo("business-case")}>Business value</button>
           <button onClick={() => scrollTo("analytics")}>Analytics</button>
           <button onClick={() => scrollTo("tailored")}>Tailored to you</button>
+          <button onClick={() => scrollTo("contact")}>Contact</button>
         </nav>
         <button className="pitch-nav-cta" onClick={onDemo}>Try the live concierge</button>
       </header>
@@ -253,18 +298,46 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           </div>
         </section>
 
+        <section className="pitch-contact" id="contact">
+          <div className="pitch-contact-copy">
+            <span className="pitch-kicker"><span />LET&apos;S BUILD YOUR GUEST EXPERIENCE</span>
+            <h2>Curious what Salvete could look like for <em>your properties?</em></h2>
+            <p>Tell us a little about your operation and what you want to improve. We&apos;ll start with the guest journey, your current workflow and the clearest opportunities for your business.</p>
+            <div className="pitch-contact-links">
+              <a href={emailHref()}><Mail size={19}/><span><small>EMAIL</small>{CONTACT_EMAIL}</span></a>
+              <a href={`tel:${CONTACT_PHONE}`}><Phone size={19}/><span><small>CALL</small>{CONTACT_PHONE_DISPLAY}</span></a>
+              <a href={whatsappHref()} target="_blank" rel="noreferrer"><MessageCircle size={19}/><span><small>WHATSAPP</small>Start a conversation</span></a>
+            </div>
+          </div>
+
+          <form className="pitch-inquiry-form" onSubmit={submitInquiry}>
+            <div className="pitch-form-heading"><span>REQUEST A CONVERSATION</span><strong>Tell us about your property.</strong></div>
+            <div className="pitch-form-grid">
+              <label><span>Your name</span><input name="name" autoComplete="name" required placeholder="Your name" /></label>
+              <label><span>Business or property name</span><input name="business" autoComplete="organization" required placeholder="Your hospitality brand" /></label>
+              <label className="full"><span>Email address</span><input name="email" type="email" autoComplete="email" required placeholder="you@yourbusiness.com" /></label>
+              <label><span>Number of properties</span><select name="properties" defaultValue="1–2"><option>1–2</option><option>3–10</option><option>11–30</option><option>31+</option></select></label>
+              <label><span>Main interest</span><select name="interest" defaultValue="A tailored digital concierge"><option>A tailored digital concierge</option><option>Guest services and revenue</option><option>Manager workflows</option><option>Analytics and reporting</option><option>A complete hospitality system</option></select></label>
+              <label className="full"><span>What would you like to improve?</span><textarea name="message" rows={4} maxLength={1200} placeholder="Repeat guest questions, service requests, upselling, team response…" /></label>
+              <label className="full"><span>Send this enquiry through</span><select name="preferred" defaultValue="email"><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></label>
+            </div>
+            <button className="pitch-button primary" type="submit">Prepare my enquiry <Send size={17}/></button>
+            <small>Your chosen email or WhatsApp app will open with the details already filled in. Nothing is submitted until you send it.</small>
+          </form>
+        </section>
+
         <section className="pitch-final">
           <span className="pitch-kicker"><span />SEE THE IDEA IN MOTION</span>
           <h2>A more thoughtful stay.<br /><em>A more efficient operation.</em></h2>
           <p>Step into the fictional Aster House experience and see what a concierge built around your business could feel like.</p>
-          <button className="pitch-button primary light" onClick={onDemo}>Experience the live demo</button>
+          <div className="pitch-final-actions"><button className="pitch-button primary light" onClick={onDemo}>Experience the live demo</button><button className="pitch-button quiet" onClick={() => scrollTo("contact")}>Discuss your property</button></div>
         </section>
       </main>
 
       <footer className="pitch-footer">
         <div className="pitch-wordmark"><SalveteLockup /></div>
-        <p>Built for short-let apartments, serviced residences and boutique stays.</p>
-        <button onClick={onDemo}>Open Aster demo</button>
+        <div className="pitch-footer-contact"><p>Built for short-let apartments, serviced residences and boutique stays.</p><a href={emailHref()}>{CONTACT_EMAIL}</a><a href={`tel:${CONTACT_PHONE}`}>{CONTACT_PHONE_DISPLAY}</a></div>
+        <div className="pitch-footer-actions"><button onClick={() => scrollTo("contact")}>Get in touch</button><button onClick={onDemo}>Open Aster demo</button></div>
       </footer>
     </div>
   );
