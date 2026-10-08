@@ -15,8 +15,9 @@ async function api(path, method = 'GET', body, permission = 'Cloudflare API') {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.success) {
-    // Do not echo API bodies, request headers, tokens or account identifiers into CI logs.
-    throw new Error(`${permission} failed (HTTP ${response.status}; codes ${(data.errors || []).map(e => e.code).join(',') || 'unknown'}). Check token permissions and Cloudflare Zero Trust setup. Nothing has been made public by this failure.`);
+    // Include only the provider's error explanation, with credentials and identifiers redacted.
+    const reason = (data.errors || []).map(e => String(e.message || '')).join('; ').replaceAll(token, '[redacted]').replaceAll(account, '[account]').slice(0, 400);
+    throw new Error(`${permission} failed (HTTP ${response.status}; codes ${(data.errors || []).map(e => e.code).join(',') || 'unknown'}): ${reason}. Check token permissions and Cloudflare Zero Trust setup. Nothing has been made public by this failure.`);
   }
   return data;
 }
