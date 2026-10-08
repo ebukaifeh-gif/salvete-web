@@ -77,7 +77,7 @@ Object.assign(config, {
   vars: { ACCESS_TEAM_DOMAIN: org.auth_domain, ACCESS_AUD: app.aud, OWNER_EMAIL: email },
   observability: { enabled: false },
 });
-config.assets = { ...config.assets, run_worker_first: true };
+config.assets = { ...config.assets, binding: 'ASSETS', run_worker_first: true };
 await writeFile(configPath, JSON.stringify(config, null, 2));
 console.log('Verified owner-only Access policy. Oji Ego deployment configuration is ready.');
 if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,
