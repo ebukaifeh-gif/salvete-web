@@ -27,7 +27,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - name: Install isolated app dependencies
-        run: pnpm install --frozen-lockfile --ignore-workspace
+        run: pnpm install --frozen-lockfile
       - name: Check types and financial and access rules
         run: |
           pnpm exec tsc --noEmit
