@@ -1,0 +1,1 @@
+CREATE INDEX `history_user_created` ON `wallet_history` (`user_id`,`created_at`);
