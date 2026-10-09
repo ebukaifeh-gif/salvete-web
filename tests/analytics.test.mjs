@@ -23,7 +23,7 @@ test('trend path is finite and spans the full chart width',()=>{
 });
 
 test('conversion is rounded safely',()=>{
-  assert.equal(getConversion(analyticsSnapshots['30d']),25);
+  assert.equal(getConversion(analyticsSnapshots['30d']),75);
   assert.equal(getConversion({...analyticsSnapshots['30d'],funnel:[]}),0);
 });
 

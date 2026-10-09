@@ -4,7 +4,7 @@ import { type FormEvent, type ReactNode, useEffect } from "react";
 import { ChevronRight, Mail, Menu, MessageCircle, Phone, Send } from "lucide-react";
 import { SalveteLockup } from "./brand";
 
-export const CONTACT_EMAIL = "salveteconcierge@gmail.com";
+export const CONTACT_EMAIL = "hello@salvete.xyz";
 export const CONTACT_PHONE = "+2349133108566";
 export const CONTACT_PHONE_DISPLAY = "0913 310 8566";
 export const CONTACT_INTRO = "Hi Salvete, I would like to learn more about creating a digital concierge for my property.";
@@ -105,7 +105,7 @@ export function MarketingFooter({ onDemo }: { onDemo?: () => void }) {
         <div className="pitch-footer-column">
           <span>EXPERIENCE</span>
           <DemoLink onDemo={onDemo}>Live demo</DemoLink>
-          <a href="/#access">Explore as a guest</a>
+          <a href="/#try">Explore as a guest</a>
           <a href="/#manager">View as a manager</a>
         </div>
         <div className="pitch-footer-column pitch-footer-contact">
@@ -134,11 +134,10 @@ export function ContactPanel({ compact = false }: { compact?: boolean }) {
     const properties = String(form.get("properties") || "Not specified");
     const interest = String(form.get("interest") || "Digital concierge");
     const note = String(form.get("message") || "").trim();
-    const preferred = String(form.get("preferred") || "email");
-    const message = [CONTACT_INTRO, "", `Name: ${name}`, `Business: ${business}`, `Email: ${email}`, `Number of properties: ${properties}`, `I am interested in: ${interest}`, note ? `Anything else: ${note}` : ""].filter(Boolean).join("\n");
+    const preferred = String(form.get("preferred") || "whatsapp");
+    const message = [CONTACT_INTRO, "", `Name: ${name}`, `Business: ${business}`, `Email: ${email}`, `Number of units: ${properties}`, `I am interested in: ${interest}`, note ? `Anything else: ${note}` : ""].filter(Boolean).join("\n");
     if (preferred === "whatsapp") {
-      const opened = window.open(whatsappHref(message), "_blank", "noopener,noreferrer");
-      if (!opened) window.location.href = whatsappHref(message);
+      window.location.href = whatsappHref(message);
       return;
     }
     window.location.href = emailHref(`Salvete enquiry from ${business || name}`, message);
@@ -147,7 +146,7 @@ export function ContactPanel({ compact = false }: { compact?: boolean }) {
   return (
     <section className={`pitch-contact ${compact ? "pitch-contact-compact" : ""}`}>
       <div className="pitch-contact-copy">
-        <span className="pitch-kicker"><span />LET&apos;S BUILD YOUR GUEST EXPERIENCE</span>
+        <span className="pitch-kicker"><span />LET&apos;S SCOPE A USEFUL PILOT</span>
         <h2>Curious what Salvete could look like for <em>your properties?</em></h2>
         <p>Tell us a little about your operation and what you want to improve. We&apos;ll start with the guest journey, your current workflow and the clearest opportunities for your business.</p>
         <div className="pitch-contact-links">
@@ -157,17 +156,17 @@ export function ContactPanel({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       {!compact && <form className="pitch-inquiry-form" onSubmit={submitInquiry}>
-        <div className="pitch-form-heading"><span>REQUEST A CONVERSATION</span><strong>Tell us about your property.</strong></div>
+        <div className="pitch-form-heading"><span>DISCUSS A 30-DAY PILOT</span><strong>Tell us about your property.</strong></div>
         <div className="pitch-form-grid">
-          <label><span>Your name</span><input name="name" autoComplete="name" required placeholder="Your name" /></label>
-          <label><span>Business or property name</span><input name="business" autoComplete="organization" required placeholder="Your hospitality brand" /></label>
-          <label className="full"><span>Email address</span><input name="email" type="email" autoComplete="email" required placeholder="you@yourbusiness.com" /></label>
-          <label><span>Number of properties</span><select name="properties" defaultValue="1–2"><option>1–2</option><option>3–10</option><option>11–30</option><option>31+</option></select></label>
-          <label><span>Main interest</span><select name="interest" defaultValue="A tailored digital concierge"><option>A tailored digital concierge</option><option>Guest services and revenue</option><option>Manager workflows</option><option>Analytics and reporting</option><option>A complete hospitality system</option></select></label>
+          <label><span>Your name</span><input name="name" autoComplete="name" maxLength={100} required placeholder="Your name" /></label>
+          <label><span>Business or property name</span><input name="business" autoComplete="organization" maxLength={120} required placeholder="Your hospitality brand" /></label>
+          <label className="full"><span>Email address (optional for WhatsApp)</span><input name="email" type="email" autoComplete="email" maxLength={254} placeholder="you@yourbusiness.com" /></label>
+          <label><span>Number of units</span><select name="properties" defaultValue="1–2"><option>1–2</option><option>3–10</option><option>11–30</option><option>31+</option></select></label>
+          <label><span>Main interest</span><select name="interest" defaultValue="A 30-day concierge pilot"><option>A 30-day concierge pilot</option><option>Guest services and revenue</option><option>Manager workflows</option><option>Analytics and reporting</option></select></label>
           <label className="full"><span>What would you like to improve?</span><textarea name="message" rows={4} maxLength={1200} placeholder="Repeat guest questions, service requests, upselling, team response…" /></label>
-          <label className="full"><span>Send this enquiry through</span><select name="preferred" defaultValue="email"><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></label>
+          <label className="full"><span>Send this enquiry through</span><select name="preferred" defaultValue="whatsapp"><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select></label>
         </div>
-        <button className="pitch-button primary" type="submit">Prepare my enquiry <Send size={17}/></button>
+        <button className="pitch-button primary" type="submit">Open my enquiry <Send size={17}/></button>
         <small>Your chosen email or WhatsApp app will open with the details already filled in. Nothing is submitted until you send it.</small>
       </form>}
     </section>

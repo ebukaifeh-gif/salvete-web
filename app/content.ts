@@ -10,7 +10,7 @@ export const faqs=[
  {q:"Can I check in early?",a:"Message your host with your expected arrival time. Early access depends on cleaning and availability; your usual check-in time is 2:00 PM."},
  {q:"How do I request late checkout?",a:"Open Services and select Late checkout. Choose a time after 11:00 AM. The host must approve it before your checkout time changes."},
  {q:"Can visitors come to the apartment?",a:"Yes, with host registration. In the sample Amber Suite, visitors leave by 10:00 PM. Check the Stay Guide for your property's rules."},
- {q:"How do I pay for an extra service?",a:"There are no payments in this demonstration. A client version can support Paystack checkout after the host approves a service and confirms its price."},
+ {q:"How do I pay for an extra service?",a:"The manager can approve a request and confirm its total. You can then accept the quote and simulate a successful or failed payment; the manager can simulate a refund. No money moves. Production checkout requires a separate secure payment integration."},
  {q:"Will anyone receive my demo request?",a:"No. Requests stay in this browser tab. Switch to the manager view to respond, then return to the guest view to see the update. Use sample information only."},
  {q:"What if I lose my connection?",a:"If this page is already open, the demo keeps your draft and explains how to retry. Changes are saved in this tab where browser storage is available. This is not an offline-installed app."},
 ];

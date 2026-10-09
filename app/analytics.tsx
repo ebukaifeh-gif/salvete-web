@@ -1,132 +1,17 @@
 "use client";
-
-import { useEffect, useMemo, useState } from "react";
-import { Banknote, ChartNoAxesCombined, CircleCheck, Clock3, Plane, Star, UserRoundCheck, Wifi, Wrench } from "lucide-react";
-import { analyticsSnapshots, buildTrendPath, getConversion, type AnalyticsRange } from "./analytics-data";
-
-const ranges: { id: AnalyticsRange; label: string }[] = [
-  { id: "7d", label: "7 days" },
-  { id: "30d", label: "30 days" },
-  { id: "90d", label: "90 days" },
-];
-
-function useAnimatedNumber(value: number, duration = 650) {
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setShown(value);
-      return;
-    }
-    const start = performance.now();
-    const from = shown;
-    let frame = 0;
-    const update = (now: number) => {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setShown(from + (value - from) * eased);
-      if (progress < 1) frame = requestAnimationFrame(update);
-    };
-    frame = requestAnimationFrame(update);
-    return () => cancelAnimationFrame(frame);
-    // `shown` is intentionally captured at the beginning of each range change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, duration]);
-  return shown;
-}
-
-function AnalyticsMetric({ icon: Icon, label, value, format, note }: { icon: typeof Banknote; label: string; value: number; format: (value: number) => string; note: string }) {
-  const animated = useAnimatedNumber(value);
-  return <article className="analytics-metric">
-    <span className="analytics-metric-icon"><Icon size={19} strokeWidth={1.7} /></span>
-    <span>{label}</span>
-    <strong>{format(animated)}</strong>
-    <small>{note}</small>
-  </article>;
-}
-
-export default function AnalyticsDashboard() {
-  const [range, setRange] = useState<AnalyticsRange>("30d");
-  const snapshot = analyticsSnapshots[range];
-  const path = useMemo(() => buildTrendPath(snapshot.trend), [snapshot.trend]);
-  const conversion = getConversion(snapshot);
-
-  return <div className="analytics-dashboard">
-    <header className="analytics-heading">
-      <div>
-        <span className="eyebrow accent">GUEST EXPERIENCE INTELLIGENCE</span>
-        <h1>See what makes<br /><em>a better stay.</em></h1>
-        <p>Understand guest adoption, service demand and team responsiveness without turning hospitality into a spreadsheet exercise.</p>
-      </div>
-      <div className="analytics-heading-tools">
-        <span className="analytics-sample"><span />Fictional sample data</span>
-        <div className="analytics-range" aria-label="Analytics date range">
-          {ranges.map(item => <button key={item.id} aria-pressed={range === item.id} onClick={() => setRange(item.id)}>{item.label}</button>)}
-        </div>
-      </div>
-    </header>
-
-    <section className="analytics-metrics" aria-label="Key performance indicators">
-      <AnalyticsMetric icon={UserRoundCheck} label="Guest activation" value={snapshot.activation} format={value => `${Math.round(value)}%`} note={`${snapshot.activeGuests} guests opened the concierge`} />
-      <AnalyticsMetric icon={Banknote} label="Service revenue" value={snapshot.revenue} format={value => `₦${Math.round(value / 1000).toLocaleString("en-NG")}k`} note="Completed sample services" />
-      <AnalyticsMetric icon={Clock3} label="Median response" value={snapshot.responseMinutes} format={value => `${Math.round(value)}m`} note="From request to first update" />
-      <AnalyticsMetric icon={Star} label="Guest satisfaction" value={snapshot.satisfaction} format={value => value.toFixed(1)} note="Private post-stay feedback" />
-    </section>
-
-    <div className="analytics-primary-grid">
-      <section className="analytics-card analytics-trend-card">
-        <div className="analytics-card-heading">
-          <div><span className="eyebrow">CONCIERGE ACTIVITY</span><h2>Guests are finding answers.</h2></div>
-          <span className="analytics-change">+18% <small>vs prior period</small></span>
-        </div>
-        <div className="analytics-chart-wrap" role="img" aria-label={`Concierge activity trend for the last ${range === "7d" ? "7" : range === "30d" ? "30" : "90"} days, generally increasing`}>
-          <svg className="analytics-chart" viewBox="0 0 620 220" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="activity-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f16b3b" stopOpacity=".24"/><stop offset="1" stopColor="#f16b3b" stopOpacity="0"/></linearGradient></defs>
-            <path className="analytics-area" d={`${path} L620,220 L0,220 Z`} />
-            <path className="analytics-line" d={path} pathLength="1" />
-          </svg>
-          <div className="analytics-axis"><span>Start</span><span>Today</span></div>
-        </div>
-      </section>
-
-      <section className="analytics-card analytics-funnel-card">
-        <div className="analytics-card-heading"><div><span className="eyebrow">SERVICE JOURNEY</span><h2>From interest to income.</h2></div><strong>{conversion}%</strong></div>
-        <div className="analytics-funnel">
-          {snapshot.funnel.map((item, index) => <div key={item.label}>
-            <span>{item.label}</span><strong>{item.value.toLocaleString("en-NG")}</strong>
-            <i style={{ width: `${Math.max(18, (item.value / snapshot.funnel[0].value) * 100)}%`, animationDelay: `${index * 80}ms` }} />
-          </div>)}
-        </div>
-        <p><CircleCheck size={16} />{conversion}% of service views reached completion in this sample.</p>
-      </section>
-    </div>
-
-    <div className="analytics-secondary-grid">
-      <section className="analytics-card analytics-services-card">
-        <div className="analytics-card-heading"><div><span className="eyebrow">TOP SERVICES</span><h2>What guests choose.</h2></div><Banknote size={22} /></div>
-        <div className="analytics-services">
-          {snapshot.services.map(item => <div key={item.label}><div><span>{item.label}</span><strong>₦{item.value.toLocaleString("en-NG")}</strong></div><span className="analytics-service-track"><i style={{ width: `${item.share}%` }} /></span><small>{item.share}% of service revenue</small></div>)}
-        </div>
-      </section>
-
-      <section className="analytics-card analytics-insights-card">
-        <div className="analytics-card-heading"><div><span className="eyebrow">ACTIONABLE SIGNALS</span><h2>Three things to act on.</h2></div><ChartNoAxesCombined size={22} /></div>
-        <div className="analytics-insights">
-          <article><Wifi /><div><strong>Wi-Fi is the top guide topic</strong><p>Pin connection details to the guest home screen before check-in.</p></div></article>
-          <article><Plane /><div><strong>Airport pickup leads revenue</strong><p>Promote it 48 hours before arrival, when intent is strongest.</p></div></article>
-          <article><Wrench /><div><strong>AC questions are repeating</strong><p>Add a visual thermostat guide and flag recurring property issues.</p></div></article>
-        </div>
-      </section>
-
-      <section className="analytics-card analytics-properties-card">
-        <div className="analytics-card-heading"><div><span className="eyebrow">PROPERTY COMPARISON</span><h2>Where attention is needed.</h2></div></div>
-        <div className="analytics-property-table" role="table" aria-label="Sample property performance comparison">
-          <div role="row" className="analytics-property-head"><span role="columnheader">Property</span><span role="columnheader">Activation</span><span role="columnheader">Response</span><span role="columnheader">Rating</span></div>
-          <div role="row"><strong role="cell">Amber Suite</strong><span role="cell">82%</span><span role="cell">9m</span><span role="cell">4.8</span></div>
-          <div role="row"><strong role="cell">Palm Suite</strong><span role="cell">73%</span><span role="cell">14m</span><span role="cell">4.6</span></div>
-        </div>
-      </section>
-    </div>
-
-    <div className="analytics-disclosure"><CircleCheck size={17} /><p>This dashboard uses fictional data to demonstrate the reporting experience. A production version would collect only agreed operational events, use role-based access and support retention and consent controls.</p></div>
-  </div>;
+import {useState} from "react";
+import {analyticsSnapshots,buildTrendPath,getConversion,reportingEnd,type AnalyticsRange} from "./analytics-data";
+import {defaultOperations,isSupport,type RequestItem} from "./model";
+const money=(v:number)=>`₦${v.toLocaleString("en-NG")}`;
+export default function AnalyticsDashboard({requests=[]}:{requests?:RequestItem[]}){
+ const [range,setRange]=useState<AnalyticsRange>("30d");const s=analyticsSnapshots[range];
+ const livePaid=requests.filter(r=>r.operations?.payment==="Paid").reduce((sum,r)=>sum+(r.operations?.quote??0),0);
+ return <div className="analytics-dashboard"><header className="analytics-heading"><div><span className="eyebrow accent">SAMPLE OPERATIONS REPORT</span><h1>Know what happened.<br/><em>See what it earned.</em></h1><p>Fictional historical ledger ending {reportingEnd}. These figures are illustrative, not Salvete customer results.</p></div><div className="analytics-heading-tools"><span className="analytics-sample">Separate historical dataset</span><div className="analytics-range" aria-label="Historical report range">{(["7d","30d","90d"] as const).map(v=><button key={v} aria-pressed={v===range} onClick={()=>setRange(v)}>{v.replace("d"," days")}</button>)}</div></div></header>
+ <section className="analytics-metrics" aria-label="Historical financial summary">{[["Gross collected",s.revenue,"Paid and fulfilled sample services"],["Fulfilment costs",s.fulfilmentCost,"Supplier and incremental operating costs"],["Payment fees",s.paymentFees,"Illustrative 1.5%, not a provider quote"],["Contribution",s.contribution,"Gross less delivery costs and fees; before overhead"]].map(([label,value,note])=><article className="analytics-metric" key={String(label)}><span>{label}</span><strong>{money(Number(value))}</strong><small>{note}</small></article>)}</section>
+ <div className="analytics-primary-grid"><section className="analytics-card"><div className="analytics-card-heading"><div><span className="eyebrow">DAILY GROSS COLLECTIONS · NGN</span><h2>Revenue, with a baseline.</h2></div></div><div className="analytics-chart-wrap" role="img" aria-label={`Daily gross collections, zero-based scale. ${s.ledger.length} transactions totalling ${money(s.revenue)}. Detailed ledger below.`}><svg className="analytics-chart" viewBox="0 0 620 220" preserveAspectRatio="none" aria-hidden="true"><path className="analytics-line" d={buildTrendPath(s.trend)}/></svg><div className="analytics-axis"><span>₦0 baseline · period start</span><span>15 Oct 2026</span></div></div><p className="metric-definition">Opening the guide is an engagement event. It does not prove a question was avoided or staff time was saved.</p></section>
+ <section className="analytics-card"><div className="analytics-card-heading"><div><span className="eyebrow">REQUEST COHORT</span><h2>Approval is not payment.</h2></div><strong>{getConversion(s)}%</strong></div><div className="analytics-funnel">{s.funnel.map(r=><div key={r.label}><span>{r.label}</span><strong>{r.value}</strong><i style={{width:`${r.value/s.funnel[0].value*100}%`}}/></div>)}</div><p className="metric-definition">{getConversion(s)}% of requests fulfilled. Counts represent distinct requests in this sample period.</p></section></div>
+ <div className="analytics-secondary-grid"><section className="analytics-card"><span className="eyebrow">ACTIVATION WITH A DENOMINATOR</span><h2>{s.activation}% of delivered stay links opened</h2><p>{s.activeGuests} reservations opened the concierge out of {s.delivered} reservations with delivered links. Multiple opens count once per reservation.</p><p className="metric-definition">Delivery and opening are fictional historical events. The public demo sends no links and tracks no visitors.</p></section><section className="analytics-card"><span className="eyebrow">GROSS BY SERVICE</span><h2>Which extras contribute?</h2><div className="analytics-services">{s.services.map(r=><div key={r.label}><div><span>{r.label}</span><strong>{money(r.value)}</strong></div><span className="analytics-service-track"><i style={{width:`${r.share}%`}}/></span><small>{r.share}% of sample gross collections</small></div>)}</div></section></div>
+ <section className="analytics-card"><div className="analytics-card-heading"><div><span className="eyebrow">RECONCILABLE SAMPLE LEDGER</span><h2>Every total has a record.</h2></div></div><div className="analytics-ledger-wrap" tabIndex={0} role="region" aria-label="Historical transaction ledger"><table className="analytics-ledger"><thead><tr>{["Reference / date","Property","Service","Gross","Delivery cost","Fee","Contribution"].map(t=><th key={t} scope="col">{t}</th>)}</tr></thead><tbody>{s.ledger.map(r=><tr key={r.id}><td>{r.id}<br/>{r.date}</td><td>{r.property}</td><td>{r.service}</td><td>{money(r.gross)}</td><td>{money(r.fulfilmentCost)}</td><td>{money(r.paymentFee)}</td><td>{money(r.gross-r.fulfilmentCost-r.paymentFee)}</td></tr>)}</tbody><tfoot><tr><th scope="row" colSpan={3}>Total · all sample rows paid and fulfilled</th><td>{money(s.revenue)}</td><td>{money(s.fulfilmentCost)}</td><td>{money(s.paymentFees)}</td><td>{money(s.contribution)}</td></tr></tfoot></table></div></section>
+ <section className="analytics-card"><span className="eyebrow">YOUR CURRENT DEMO SESSION · LIVE LOCAL STATE</span><h2>Your actions appear here.</h2><div className="metrics"><div className="metric"><span>Open requests</span><strong>{requests.filter(r=>!["Completed","Declined","Cancelled"].includes(r.status)).length}</strong><small>Includes support and services</small></div><div className="metric"><span>Support requests</span><strong>{requests.filter(isSupport).length}</strong><small>Messages, issues and feedback</small></div><div className="metric"><span>Simulated collections</span><strong>{money(livePaid)}</strong><small>Paid quotes, excluding refunds</small></div><div className="metric"><span>Unassigned open requests</span><strong>{requests.filter(r=>!["Completed","Declined","Cancelled"].includes(r.status)&&(r.operations?.assignee??defaultOperations.assignee)==="Unassigned").length}</strong><small>Assign a team in request details</small></div></div><p className="metric-definition">This section updates as you use the demo. It is excluded from the historical ledger above. Simulated collections are not real revenue.</p></section>
+ <div className="analytics-disclosure"><p>Pilot measurement: compare repeat contacts per occupied reservation and staff minutes before and after launch; measure link delivery, first open, response time and contribution separately. Outcomes require real operational evidence.</p></div></div>
 }

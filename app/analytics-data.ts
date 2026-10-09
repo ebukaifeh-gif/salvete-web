@@ -1,90 +1,22 @@
-export type AnalyticsRange = "7d" | "30d" | "90d";
-
-export type AnalyticsSnapshot = {
-  activation: number;
-  revenue: number;
-  responseMinutes: number;
-  satisfaction: number;
-  activeGuests: number;
-  trend: number[];
-  funnel: { label: string; value: number }[];
-  services: { label: string; value: number; share: number }[];
-};
-
-export const analyticsSnapshots: Record<AnalyticsRange, AnalyticsSnapshot> = {
-  "7d": {
-    activation: 74,
-    revenue: 118000,
-    responseMinutes: 13,
-    satisfaction: 4.6,
-    activeGuests: 42,
-    trend: [31, 38, 35, 48, 52, 61, 58],
-    funnel: [
-      { label: "Service views", value: 126 },
-      { label: "Requests", value: 41 },
-      { label: "Approved", value: 34 },
-      { label: "Completed", value: 28 },
-    ],
-    services: [
-      { label: "Airport pickup", value: 61000, share: 52 },
-      { label: "Late checkout", value: 32000, share: 27 },
-      { label: "Housekeeping", value: 25000, share: 21 },
-    ],
-  },
-  "30d": {
-    activation: 78,
-    revenue: 420000,
-    responseMinutes: 11,
-    satisfaction: 4.7,
-    activeGuests: 186,
-    trend: [32, 36, 43, 39, 51, 55, 49, 62, 59, 68, 72, 66, 78, 82],
-    funnel: [
-      { label: "Service views", value: 484 },
-      { label: "Requests", value: 168 },
-      { label: "Approved", value: 142 },
-      { label: "Completed", value: 119 },
-    ],
-    services: [
-      { label: "Airport pickup", value: 184000, share: 44 },
-      { label: "Late checkout", value: 132000, share: 31 },
-      { label: "Housekeeping", value: 104000, share: 25 },
-    ],
-  },
-  "90d": {
-    activation: 81,
-    revenue: 1190000,
-    responseMinutes: 10,
-    satisfaction: 4.8,
-    activeGuests: 548,
-    trend: [29, 34, 38, 46, 42, 53, 57, 61, 58, 66, 71, 75, 73, 84],
-    funnel: [
-      { label: "Service views", value: 1438 },
-      { label: "Requests", value: 512 },
-      { label: "Approved", value: 438 },
-      { label: "Completed", value: 376 },
-    ],
-    services: [
-      { label: "Airport pickup", value: 512000, share: 43 },
-      { label: "Late checkout", value: 369000, share: 31 },
-      { label: "Housekeeping", value: 309000, share: 26 },
-    ],
-  },
-};
-
-export function buildTrendPath(values: number[], width = 620, height = 220) {
-  if (values.length < 2) return "";
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const spread = Math.max(1, max - min);
-  return values.map((value, index) => {
-    const x = (index / (values.length - 1)) * width;
-    const y = height - ((value - min) / spread) * (height - 28) - 14;
-    return `${index === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(" ");
+export type AnalyticsRange="7d"|"30d"|"90d";
+export const reportingEnd="15 October 2026";
+// A separate, fictional historical ledger. Never presented as live product traction.
+const definitions=[{label:"Airport pickup",amount:25000,cost:18000},{label:"Late checkout",amount:20000,cost:4000},{label:"Additional housekeeping",amount:15000,cost:11000}];
+export const sampleLedger=Array.from({length:18},(_,i)=>{
+ const service=definitions[i%3];const daysAgo=i<3?i+1:i<6?12+i:35+i*2;
+ const date=new Date(Date.UTC(2026,9,16-daysAgo)).toISOString().slice(0,10);
+ return {id:`H-${100+i}`,date,property:i%2?"The Onyx Suite":"The Amber Suite",service:service.label,gross:service.amount,fulfilmentCost:service.cost,paymentFee:Math.round(service.amount*.015)};
+});
+export type AnalyticsSnapshot={activation:number;revenue:number;responseMinutes:number;satisfaction:number;activeGuests:number;delivered:number;fulfilmentCost:number;paymentFees:number;contribution:number;ledger:typeof sampleLedger;trend:number[];funnel:{label:string;value:number}[];services:{label:string;value:number;share:number}[]};
+function snapshot(days:number):AnalyticsSnapshot{
+ const cutoff=new Date(Date.UTC(2026,9,16-days)).toISOString().slice(0,10);const ledger=sampleLedger.filter(r=>r.date>=cutoff);
+ const revenue=ledger.reduce((s,r)=>s+r.gross,0);const fulfilmentCost=ledger.reduce((s,r)=>s+r.fulfilmentCost,0);const paymentFees=ledger.reduce((s,r)=>s+r.paymentFee,0);
+ const delivered=days===7?5:days===30?18:54;const opened=days===7?4:days===30?14:42;
+ const services=definitions.map(d=>({label:d.label,value:ledger.filter(r=>r.service===d.label).reduce((s,r)=>s+r.gross,0),share:0}));
+ services.forEach((r,i)=>{r.share=i===services.length-1?100-services.slice(0,i).reduce((s,r)=>s+r.share,0):Math.round(r.value/revenue*100)});
+ const trend=Array.from({length:days},(_,i)=>{const date=new Date(Date.UTC(2026,9,16-days+i)).toISOString().slice(0,10);return ledger.filter(r=>r.date===date).reduce((s,r)=>s+r.gross,0)});
+ return {activation:Math.round(opened/delivered*100),revenue,responseMinutes:11,satisfaction:4.7,activeGuests:opened,delivered,fulfilmentCost,paymentFees,contribution:revenue-fulfilmentCost-paymentFees,ledger,trend,funnel:[{label:"Service requests",value:ledger.length+2},{label:"Approved requests",value:ledger.length+1},{label:"Paid requests",value:ledger.length},{label:"Fulfilled requests",value:ledger.length}],services};
 }
-
-export function getConversion(snapshot: AnalyticsSnapshot) {
-  const views = snapshot.funnel[0]?.value ?? 0;
-  const completed = snapshot.funnel.at(-1)?.value ?? 0;
-  return views ? Math.round((completed / views) * 100) : 0;
-}
+export const analyticsSnapshots:Record<AnalyticsRange,AnalyticsSnapshot>={"7d":snapshot(7),"30d":snapshot(30),"90d":snapshot(90)};
+export function buildTrendPath(values:number[],width=620,height=220){if(values.length<2||values.some(v=>!Number.isFinite(v)))return "";const min=0;const max=Math.max(1,...values);return values.map((v,i)=>`${i?"L":"M"}${(i/(values.length-1)*width).toFixed(1)},${(height-(v-min)/max*(height-28)-14).toFixed(1)}`).join(" ")}
+export function getConversion(s:AnalyticsSnapshot){return s.funnel[0]?.value?Math.round((s.funnel.at(-1)!.value/s.funnel[0].value)*100):0}

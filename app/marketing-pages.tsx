@@ -17,6 +17,8 @@ import {
   Wifi,
   Wrench,
 } from "lucide-react";
+import PilotOffer from "./pilot-offer";
+import {analyticsSnapshots} from "./analytics-data";
 import { ContactPanel, MarketingClose, MarketingShell } from "./marketing-shell";
 
 export function ProductMarketingPage() {
@@ -41,12 +43,12 @@ export function ProductMarketingPage() {
         <div className="pitch-section-intro">
           <span className="pitch-kicker"><span />BEFORE · DURING · AFTER</span>
           <h2>A continuous guest journey,<br /><em>not another app.</em></h2>
-          <p>Share one link with the booking confirmation or arrival message. The content changes with the property, guest and stage of the stay.</p>
+          <p>Share one link with the booking confirmation or arrival message. Property guides are configurable. Try the stay-stage preview in the demo; automated guest delivery is scoped separately.</p>
         </div>
         <div className="pitch-journey">
           <article className="marketing-reveal"><span className="pitch-number">01</span><small>BEFORE ARRIVAL</small><h3>Prepare the guest</h3><p>Check-in instructions, directions, house details and optional airport pickup—available before the first “how do I…” message.</p><div><Check />Arrival guide</div><div><Check />Personal stay details</div></article>
           <article className="marketing-reveal"><span className="pitch-number">02</span><small>DURING THE STAY</small><h3>Make help effortless</h3><p>Wi-Fi, appliance guidance, local recommendations, housekeeping and issue reporting stay easy to find.</p><div><Check />Self-service answers</div><div><Check />Structured requests</div></article>
-          <article className="marketing-reveal"><span className="pitch-number">03</span><small>AFTER CHECKOUT</small><h3>Close the loop</h3><p>Share checkout steps, capture private feedback and guide satisfied guests towards the right review channel.</p><div><Check />Checkout reminders</div><div><Check />Feedback journey</div></article>
+          <article className="marketing-reveal"><span className="pitch-number">03</span><small>AFTER CHECKOUT</small><h3>Close the loop</h3><p>Share checkout steps, capture private feedback and offer every guest the same opportunity to leave an honest review, regardless of rating.</p><div><Check />Checkout reminders</div><div><Check />Feedback journey</div></article>
         </div>
       </section>
 
@@ -63,7 +65,7 @@ export function ProductMarketingPage() {
       </section>
 
       <section className="product-two-sides">
-        <div className="product-side guest-side marketing-reveal"><span>FOR THE GUEST</span><h2>Everything feels considered.</h2><ul><li><CircleCheck />A personal welcome and stay details</li><li><CircleCheck />Instant access to property information</li><li><CircleCheck />Simple service and support requests</li><li><CircleCheck />Clear updates from the property team</li></ul><a href="/#access">Explore as a guest <span aria-hidden="true">→</span></a></div>
+        <div className="product-side guest-side marketing-reveal"><span>FOR THE GUEST</span><h2>Everything feels considered.</h2><ul><li><CircleCheck />A personal welcome and stay details</li><li><CircleCheck />Instant access to property information</li><li><CircleCheck />Simple service and support requests</li><li><CircleCheck />Clear updates from the property team</li></ul><a href="/#try">Explore as a guest <span aria-hidden="true">→</span></a></div>
         <div className="product-side manager-side marketing-reveal"><span>FOR THE TEAM</span><h2>Everything stays organised.</h2><ul><li><CircleCheck />One view of guest requests</li><li><CircleCheck />Statuses, responses and activity history</li><li><CircleCheck />Editable services and property information</li><li><CircleCheck />Insight into recurring guest needs</li></ul><a href="/#manager">View as a manager <span aria-hidden="true">→</span></a></div>
       </section>
 
@@ -89,9 +91,9 @@ export function OperatorsMarketingPage() {
         </div>
         <div className="operator-hero-visual marketing-reveal">
           <div className="operator-mini-head"><span><LayoutDashboard />Today at Aster House</span><small>ILLUSTRATIVE DEMO</small></div>
-          <div className="operator-mini-metrics"><span><small>Open requests</small><strong>6</strong></span><span><small>Guest activation</small><strong>78%</strong></span><span><small>Median response</small><strong>11m</strong></span></div>
-          <div className="operator-mini-request"><i>AO</i><span><strong>Airport pickup</strong><small>Ada Okafor · Amber Suite</small></span><b>AWAITING REVIEW</b></div>
-          <div className="operator-mini-request"><i>KM</i><span><strong>Late checkout</strong><small>Kemi Martins · Lagoon Suite</small></span><b className="scheduled">SCHEDULED</b></div>
+          <div className="operator-mini-metrics"><span><small>Open requests</small><strong>2</strong></span><span><small>Upcoming stays</small><strong>2</strong></span><span><small>Departure today</small><strong>1</strong></span></div>
+          <div className="operator-mini-request"><i>TW</i><span><strong>Late checkout</strong><small>Tomi Williams · Onyx Suite</small></span><b>AWAITING REVIEW</b></div>
+          <div className="operator-mini-request"><i>DM</i><span><strong>Airport pickup</strong><small>Daniel Mensah · Onyx Suite</small></span><b className="scheduled">SCHEDULED</b></div>
         </div>
       </section>
 
@@ -122,37 +124,37 @@ export function OperatorsMarketingPage() {
           <small className="pitch-data-disclaimer">Fictional reporting data · no visitor tracking in this demo</small>
         </div>
         <div className="pitch-data-stage marketing-reveal" aria-label="Preview of the Salvete analytics dashboard">
-          <div className="pitch-data-topbar"><span><ChartNoAxesCombined size={16} />Experience intelligence</span><small>ILLUSTRATIVE SAMPLE · LAST 30 DAYS</small></div>
-          <div className="pitch-data-metrics"><div><span>Guest activation</span><strong>78%</strong><small>+9% vs prior period</small></div><div><span>Service revenue</span><strong>₦420k</strong><small>Completed extras</small></div><div><span>Median response</span><strong>11m</strong><small>2m faster</small></div></div>
-          <div className="pitch-data-chart"><div><span>Concierge activity</span><strong>+18%</strong></div><svg viewBox="0 0 560 180" preserveAspectRatio="none" role="img" aria-label="Sample activity line trending upward"><defs><linearGradient id="pitch-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f16b3b" stopOpacity=".3"/><stop offset="1" stopColor="#f16b3b" stopOpacity="0"/></linearGradient></defs><path className="pitch-chart-area" d="M0 158 C55 148 70 118 119 132 S198 87 247 104 S327 50 376 72 S464 26 560 18 L560 180 L0 180 Z" /><path className="pitch-chart-line" pathLength="1" d="M0 158 C55 148 70 118 119 132 S198 87 247 104 S327 50 376 72 S464 26 560 18" /></svg></div>
-          <div className="pitch-data-bottom"><div><Wifi size={17}/><span><strong>Top guide topic</strong><small>Wi-Fi & connection</small></span></div><div><Sparkles size={17}/><span><strong>Top paid extra</strong><small>Airport pickup</small></span></div></div>
+          <div className="pitch-data-topbar"><span><ChartNoAxesCombined size={16} />Experience intelligence</span><small>SAMPLE · 16 SEP–15 OCT 2026</small></div>
+          <div className="pitch-data-metrics"><div><span>Stay-link activation</span><strong>{analyticsSnapshots["30d"].activation}%</strong><small>14 opened / 18 delivered</small></div><div><span>Sample gross collected</span><strong>₦{analyticsSnapshots["30d"].revenue/1000}k</strong><small>6 paid and fulfilled extras</small></div><div><span>Contribution</span><strong>₦{(analyticsSnapshots["30d"].contribution/1000).toFixed(1)}k</strong><small>After delivery costs and fees</small></div></div>
+          <div className="pitch-data-bottom"><div><Sparkles size={17}/><span><strong>Reconcile the numbers</strong><small>Open analytics to inspect every sample transaction.</small></span></div></div>
         </div>
       </section>
 
       <section className="pitch-tailored operator-tailored">
         <div className="pitch-section-intro">
-          <span className="pitch-kicker"><span />NOT ONE-SIZE-FITS-ALL</span>
-          <h2>Built around the way<br /><em>your business already works.</em></h2>
-          <p>We map your guest journey, property information and service workflows first. Then Salvete is shaped around your brand, team and existing tools.</p>
+          <span className="pitch-kicker"><span />CONFIGURABLE, REPEATABLE SETUP</span>
+          <h2>Your brand.<br /><em>A consistent operating standard.</em></h2>
+          <p>We map your guest journey, property information and service workflows first. Then we configure a standard experience for your brand and team. Integrations follow only when the core workflow is working.</p>
         </div>
         <div className="pitch-tailored-grid">
-          <article className="marketing-reveal"><Building2 /><span>PROPERTIES</span><h3>Your portfolio</h3><p>One apartment or multiple locations, each with the right guide, contacts, policies and services.</p></article>
-          <article className="marketing-reveal"><Paintbrush /><span>EXPERIENCE</span><h3>Your identity</h3><p>Brand, voice, imagery and interaction design made to feel native to your property.</p></article>
-          <article className="marketing-reveal"><Wrench /><span>WORKFLOWS</span><h3>Your operations</h3><p>Custom request types, response stages, staff roles and escalation paths.</p></article>
+          <article className="marketing-reveal"><Building2 /><span>PROPERTIES</span><h3>Your portfolio</h3><p>Start with up to three units; apply the same verified content and service standards as the portfolio grows.</p></article>
+          <article className="marketing-reveal"><Paintbrush /><span>EXPERIENCE</span><h3>Your identity</h3><p>Configure your brand, voice, imagery and guides within a consistent, tested experience.</p></article>
+          <article className="marketing-reveal"><Wrench /><span>WORKFLOWS</span><h3>Your operations</h3><p>Structured requests, team assignment, priorities, due times and internal handover notes.</p></article>
           <article className="marketing-reveal"><CreditCard /><span>CONNECTIONS</span><h3>Your tools</h3><p>Where appropriate: booking or PMS data, Paystack payments, email and WhatsApp notifications.</p></article>
         </div>
         <p className="pitch-integration-note"><ShieldCheck size={17} />Connections are scoped for each implementation. This public demo does not access live bookings, messages or payments.</p>
       </section>
 
+      <PilotOffer/>
       <section className="pitch-faq operator-faq">
         <div className="pitch-section-intro"><span className="pitch-kicker"><span />PRACTICAL QUESTIONS</span><h2>What owners usually<br /><em>want to know.</em></h2></div>
         <div className="pitch-faq-list">
-          <details><summary>Will guests actually use it?<ChevronRight /></summary><p>There is nothing to install. Guests open a link from the message they already receive before arrival, with practical reasons to return throughout the stay.</p></details>
+          <details><summary>Will guests actually use it?<ChevronRight /></summary><p>No installation is required, but adoption is not guaranteed. The pilot measures delivered links, first opens and repeat contacts per occupied reservation, and tests when your team shares the link.</p></details>
           <details><summary>Does this replace WhatsApp?<ChevronRight /></summary><p>No. Salvete handles repeatable information and structured requests. WhatsApp remains available for urgent, personal or exceptional conversations.</p></details>
-          <details><summary>Will it look like the Aster House demo?<ChevronRight /></summary><p>The interaction pattern can be similar, but the brand, content, properties, services and workflows are tailored to the operator.</p></details>
+          <details><summary>Will it look like the Aster House demo?<ChevronRight /></summary><p>The interaction pattern can be similar, but the brand, guides and services are configured for the operator within the same tested workflow.</p></details>
           <details><summary>Can it connect to our existing tools?<ChevronRight /></summary><p>Potential connections include booking or property-management systems, Paystack, email and WhatsApp alerts. Exact scope depends on the tools and available access.</p></details>
           <details><summary>What does setup involve?<ChevronRight /></summary><p>We begin with your properties, guest journey, recurring questions, services and staff workflow. The concierge is then structured, branded and tested around the experience you want to deliver.</p></details>
-          <details><summary>How is pricing worked out?<ChevronRight /></summary><p>Pricing depends on property count, customisation, integrations and ongoing support. After a short discovery conversation, Salvete provides a tailored scope and quote.</p></details>
+          <details><summary>How is pricing worked out?<ChevronRight /></summary><p>The written proposal separates setup, recurring subscription, active-unit count and support coverage. Any integrations or third-party charges are listed separately. Agree the pilot price and continuation terms before launch; there are no payment commitments through this website.</p></details>
           <details><summary>How is guest data handled?<ChevronRight /></summary><p>A production build would use authenticated manager access, time-limited guest access, appropriate privacy notices and only the data needed for the agreed workflow.</p></details>
         </div>
       </section>

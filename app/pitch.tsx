@@ -1,6 +1,8 @@
 "use client";
 
 import { BookOpen, ChartNoAxesCombined, Check, LayoutDashboard, MessageCircle, Sparkles, Wifi } from "lucide-react";
+import PilotOffer from "./pilot-offer";
+import {analyticsSnapshots} from "./analytics-data";
 import { WelcomeLoop } from "./brand";
 import { MarketingClose, MarketingShell } from "./marketing-shell";
 
@@ -16,17 +18,17 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
     <MarketingShell active="home" onDemo={onDemo}>
       <section className="pitch-hero home-hero">
         <div className="pitch-hero-copy">
-          <span className="pitch-kicker"><span />FOR SHORT-LETS · SERVICED APARTMENTS · BOUTIQUE STAYS</span>
-          <h1>A better stay starts <em>before</em> the door opens.</h1>
-          <p className="pitch-lede">Give every guest one beautifully branded place for arrival details, stay information, useful extras and support—while your team spends less time repeating the same answers.</p>
+          <span className="pitch-kicker"><span />FOR SHORT-LET OPERATORS · 3–30 UNITS</span>
+          <h1>Fewer repeat questions.<br/><em>Every request in hand.</em></h1>
+          <p className="pitch-lede">Give guests one branded link for arrival details, Wi-Fi, useful extras and help. Give your team a clear request queue with an owner, a next step and a guest update.</p>
           <div className="pitch-actions">
             <button className="pitch-button primary" onClick={onDemo}>Try the live demo</button>
-            <a className="pitch-button quiet" href="/product">See how it works</a>
+            <a className="pitch-button quiet" href="/contact">Discuss a 30-day pilot</a>
           </div>
           <div className="pitch-proof-row" aria-label="Key product attributes">
             <span><Check size={15} />No app download</span>
-            <span><Check size={15} />Your brand, not ours</span>
-            <span><Check size={15} />Works alongside WhatsApp</span>
+            <span><Check size={15} />Configured for your brand</span>
+            <span><Check size={15} />Share by WhatsApp</span>
           </div>
         </div>
 
@@ -46,20 +48,20 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
               <div className="device-home-indicator" aria-hidden="true"/>
             </div>
           </div>
-          <div className="showcase-confirmation"><span className="showcase-check"><Check size={19}/></span><div><span>ONE LESS THING TO THINK ABOUT</span><strong>Your airport pickup is arranged.</strong><small>Confirmed by your Aster House host</small></div></div>
+          <div className="showcase-confirmation"><span className="showcase-check"><Check size={19}/></span><div><span>ONE LESS THING TO THINK ABOUT</span><strong>Your arrival guide is ready.</strong><small>Fictional Aster House experience</small></div></div>
           <div className="showcase-footer"><WelcomeLoop/><span>One link.<br/><strong>A more thoughtful stay.</strong></span><span className="showcase-demo-label">INTERACTIVE<br/>DEMO</span></div>
         </div>
       </section>
 
       <section className="pitch-value-case home-value-case">
         <div className="pitch-value-heading">
-          <span className="pitch-kicker"><span />WHY OWNERS USE SALVETE</span>
-          <h2>One guest link.<br /><em>Four business outcomes.</em></h2>
+          <span className="pitch-kicker"><span />WHAT THE PILOT WILL TEST</span>
+          <h2>One guest link.<br /><em>Four practical goals.</em></h2>
           <p>WhatsApp remains available for human conversation. Salvete gives every repeatable part of the stay a clearer, more useful home.</p>
         </div>
         <div className="pitch-value-grid">
           <article className="marketing-reveal"><MessageCircle /><span>01</span><h3>Fewer repeat messages</h3><p>Guests find check-in, Wi-Fi and common answers without waiting for a reply.</p></article>
-          <article className="marketing-reveal"><Sparkles /><span>02</span><h3>More visible services</h3><p>Useful extras appear when guests are most likely to need them.</p></article>
+          <article className="marketing-reveal"><Sparkles /><span>02</span><h3>More visible services</h3><p>Give guests clear prices, availability conditions and a way to request extras.</p></article>
           <article className="marketing-reveal"><LayoutDashboard /><span>03</span><h3>Organised requests</h3><p>Guest needs arrive with a clear status instead of disappearing inside chat threads.</p></article>
           <article className="marketing-reveal"><ChartNoAxesCombined /><span>04</span><h3>Useful guest insight</h3><p>See what guests use, request and where the experience can improve.</p></article>
         </div>
@@ -68,7 +70,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
       <section className="pitch-demo-section pitch-demo-early home-demo">
         <div className="pitch-demo-image"><img src="/images/exterior.webp" alt="Exterior of the fictional Aster House property" /><span>FICTIONAL CONCEPT PROPERTY · LAGOS</span></div>
         <div className="pitch-demo-copy">
-          <span className="pitch-kicker"><span />THE INTERACTIVE PROOF</span>
+          <span className="pitch-kicker"><span />TEST THE WORKFLOW</span>
           <h2>Don’t just picture it.<br /><em>Try the stay.</em></h2>
           <p>Explore Aster House as a guest, submit a sample request, then switch to the manager dashboard and respond. The complete loop takes about two minutes.</p>
           <button className="pitch-button primary light" onClick={onDemo}>Try the live demo</button>
@@ -81,7 +83,7 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
         <div className="pitch-section-intro">
           <span className="pitch-kicker"><span />ONE LINK · THE WHOLE STAY</span>
           <h2>Useful before arrival.<br /><em>Effortless throughout.</em></h2>
-          <p>Send the concierge with the booking confirmation or arrival message. It changes with the guest, property and stage of the stay.</p>
+          <p>Send the concierge with the booking confirmation or arrival message. Explore the stage selector in the demo; production delivery is agreed in the pilot scope.</p>
         </div>
         <div className="home-how-grid">
           <article className="marketing-reveal"><span>01</span><small>BEFORE ARRIVAL</small><h3>Prepare the guest</h3><p>Arrival details, directions and optional services are ready before the first question.</p></article>
@@ -99,13 +101,14 @@ export default function PitchPage({ onDemo, onGuest, onManager, onAnalytics }: P
           <div className="home-intelligence-actions"><button className="pitch-button primary light" onClick={onAnalytics}>Explore sample analytics</button><a href="/for-operators">See the operator experience</a></div>
         </div>
         <div className="home-metric-stage marketing-reveal" aria-label="Illustrative analytics summary">
-          <div><span>Guest activation</span><strong>78%</strong><small>Illustrative sample</small></div>
-          <div><span>Median response</span><strong>11m</strong><small>2m faster</small></div>
-          <div><span>Service revenue</span><strong>₦420k</strong><small>Completed extras</small></div>
+          <div><span>Stay-link activation</span><strong>{analyticsSnapshots["30d"].activation}%</strong><small>14 opened / 18 delivered · sample</small></div>
+          <div><span>Sample contribution</span><strong>₦{(analyticsSnapshots["30d"].contribution/1000).toFixed(1)}k</strong><small>After delivery costs and fees</small></div>
+          <div><span>Sample gross collected</span><strong>₦{analyticsSnapshots["30d"].revenue/1000}k</strong><small>6 paid and fulfilled extras</small></div>
         </div>
       </section>
 
-      <MarketingClose onDemo={onDemo} title={<>See what a more thoughtful stay could look like for <em>your property.</em></>} text="Explore the working Aster House demo, then let’s shape the right guest journey, services and workflows for your business." />
+      <PilotOffer/>
+      <MarketingClose onDemo={onDemo} title={<>See what a more thoughtful stay could look like for <em>your property.</em></>} text="Explore the working Aster House demo, then assess a focused pilot for your properties." />
     </MarketingShell>
   );
 }

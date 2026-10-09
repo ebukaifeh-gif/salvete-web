@@ -38,5 +38,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Verify types and workflow behaviour
+        run: |
+          pnpm typecheck
+          pnpm test
+
       - name: Deploy and attach Salvete domains
         run: pnpm deploy:cloudflare:domain
